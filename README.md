@@ -6,7 +6,6 @@ Site separado de apresentação e guias rápidos para a assistente Ruka no Whats
 
 - `index.html`: página inicial e quatro guias expansíveis feitos com `<details>`.
 - `site.css`: estilo responsivo, sem dependências externas.
-- `images/ruka-perfil.jpg`: imagem de perfil otimizada da pasta padrão de skins.
 
 O conteúdo descreve recursos presentes no catálogo e na documentação do bot. O site não usa JavaScript, formulário nem telemetria.
 

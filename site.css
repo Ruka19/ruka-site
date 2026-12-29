@@ -47,8 +47,8 @@ nav a:hover, .footer a:hover { color: var(--text); }
   background: radial-gradient(ellipse at 75% 45%, #39271f 0, transparent 40%), #15131b;
 }
 .hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center;
-  gap: 64px; padding-block: 58px 62px;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  padding-block: 58px 62px;
 }
 .eyebrow { margin: 0 0 12px; color: var(--gold-soft); font: 700 .67rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .15em; }
 .pulse { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px #9ef3d9; }
@@ -65,17 +65,6 @@ h1 span { display: block; background: linear-gradient(105deg, #fff9f1 5%, #ffd08
 .button:hover { filter: brightness(1.06); }
 .hint { margin: 12px 0 0; color: #a29cad; font-size: .81rem; }
 code { padding: .1em .35em; border: 1px solid #4b4353; border-radius: 5px; background: #17151e; color: #fff0d2; font: .88em ui-monospace, Consolas, monospace; }
-.portrait {
-  position: relative; width: 240px; margin: 0; padding: 8px; justify-self: end;
-  border: 1px solid #6c4c51; border-radius: 24px; background: #1a1720;
-  box-shadow: 0 16px 40px #0005;
-}
-.portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 17px; }
-.portrait figcaption {
-  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  padding: 6px 10px; border: 1px solid #ffffff2c; border-radius: 999px; background: #131119e8;
-  color: #fff4e3; font-size: .7rem;
-}
 
 .guides { padding-block: 62px 68px; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 22px; }
@@ -128,7 +117,6 @@ code { padding: .1em .35em; border: 1px solid #4b4353; border-radius: 5px; backg
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 25px; padding-block: 43px 34px; }
   h1 { font-size: clamp(3rem, 12vw, 4.3rem); }
   .lede { font-size: 1rem; }
-  .portrait { width: 176px; justify-self: start; }
   .section-head { display: block; }
   .section-head > p { margin-top: 9px; }
   .guides { padding-block: 45px 52px; }
