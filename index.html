@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111018">
   <meta name="description" content="Guias curtos para aproveitar melhor a Ruka no WhatsApp.">
   <title>Ruka — guias rápidos para o WhatsApp</title>
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -42,6 +42,15 @@
       </div>
       <p class="copy-status" id="copy-status" role="status" aria-live="polite">Copiar só coloca o texto na área de transferência; nada é enviado pelo site.</p>
       <div class="prompt-card"><div><p class="eyebrow">PEDIDO PRONTO</p><p class="prompt-text">“Ruka, explica isso em passos simples e me dá um exemplo.”</p></div><button class="copy-button prompt-copy" type="button" data-copy="Ruka, explica isso em passos simples e me dá um exemplo.">Copiar pedido</button></div>
+      <div class="request-builder" aria-labelledby="builder-title">
+        <div><p class="eyebrow">MONTE DO SEU JEITO</p><h3 id="builder-title">Um pedido mais claro</h3><p>Escolha o tipo de ajuda e escreva o assunto. O texto é montado aqui no navegador.</p></div>
+        <div class="builder-fields">
+          <label for="request-action">Quero que a Ruka…<select id="request-action"><option value="explain">explique</option><option value="summarize">resuma</option><option value="rewrite">reescreva</option><option value="translate">traduza</option></select></label>
+          <label for="request-topic">Sobre o quê?<input id="request-topic" type="text" maxlength="180" placeholder="Ex.: esse texto ou fotossíntese"></label>
+        </div>
+        <button class="copy-button build-button" id="build-request" type="button">Montar pedido</button>
+        <div class="builder-result"><p id="request-result" aria-live="polite">Seu pedido pronto aparece aqui.</p><button class="copy-button" id="copy-request" type="button" data-copy="" hidden>Copiar pedido</button></div>
+      </div>
       <details class="help-note"><summary>A Ruka não respondeu?</summary><p>Se estiver num grupo, chame a Ruka pelo nome. No privado, tente uma mensagem curta e aguarde. Se continuar sem resposta, ela pode estar desconectada; quem administra o serviço precisa verificar a hospedagem.</p></details>
     </section>
 
@@ -50,6 +59,7 @@
         <div><p class="eyebrow">UM GUIA DE CADA VEZ</p><h2 id="guides-title">O que você quer fazer?</h2></div>
         <p>Abra só o assunto que precisa. Os guias ficam fechados até você escolher.</p>
       </div>
+      <div class="guide-search"><label for="guide-search-input">Buscar nos guias</label><input id="guide-search-input" type="search" placeholder="Ex.: áudio, figurinha, grupo" autocomplete="off"><span class="search-status" id="search-status" role="status" aria-live="polite">A busca acontece aqui no navegador.</span></div>
 
       <div class="guide-list">
         <details class="guide">
@@ -69,6 +79,7 @@
           <div class="guide-body"><p>Em grupo, chame a Ruka pelo nome ou use <code>/menu grupo</code>. As funções administrativas respeitam os cargos do WhatsApp.</p><ol><li>O contexto do grupo fica separado das conversas privadas.</li><li>Envie <code>/esquecer</code> pra limpar o contexto recente desta conversa.</li><li>O contexto também expira automaticamente.</li></ol><p class="example">“Ruka, quem é mais provável?”</p></div>
         </details>
       </div>
+      <p class="guide-empty" id="guide-empty" hidden>Nenhum guia combina com essa busca. Tente outra palavra ou mande <code>/menu</code> pra Ruka.</p>
     </section>
 
     <section class="privacy" id="privacidade" aria-labelledby="privacy-title">
@@ -94,6 +105,37 @@
           copyStatus.textContent = `Não consegui copiar. Selecione e copie: ${value}`;
         }
       });
+    });
+
+    const requestTemplates = {
+      explain: (topic) => `Ruka, me explica ${topic || 'isso'} em passos simples e dá um exemplo.`,
+      summarize: (topic) => `Ruka, resume ${topic || 'esse texto'} em 3 tópicos principais.`,
+      rewrite: (topic) => `Ruka, reescreve ${topic || 'esse texto'} com clareza, mantendo a ideia.`,
+      translate: (topic) => `Ruka, traduz ${topic || 'esse texto'} para português e explica expressões difíceis.`
+    };
+    document.querySelector('#build-request').addEventListener('click', () => {
+      const action = document.querySelector('#request-action').value;
+      const topic = document.querySelector('#request-topic').value.trim().replace(/\s+/g, ' ');
+      const request = requestTemplates[action](topic);
+      document.querySelector('#request-result').textContent = request;
+      const copyRequest = document.querySelector('#copy-request');
+      copyRequest.dataset.copy = request;
+      copyRequest.hidden = false;
+    });
+
+    const searchInput = document.querySelector('#guide-search-input');
+    const guides = [...document.querySelectorAll('.guide')];
+    const guideEmpty = document.querySelector('#guide-empty');
+    const searchStatus = document.querySelector('#search-status');
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.trim().toLocaleLowerCase('pt-BR');
+      const visible = guides.filter((guide) => {
+        const matches = guide.textContent.toLocaleLowerCase('pt-BR').includes(term);
+        guide.hidden = !matches;
+        return matches;
+      }).length;
+      guideEmpty.hidden = visible > 0;
+      searchStatus.textContent = term ? `${visible} ${visible === 1 ? 'guia encontrado' : 'guias encontrados'}.` : 'A busca acontece aqui no navegador.';
     });
   </script>
 </body>
