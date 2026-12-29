@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="container bar-inner">
       <a class="brand" href="#inicio" aria-label="Ruka, início"><span class="brand-mark" aria-hidden="true">✦</span><span>ruka<span class="brand-dot">.</span></span></a>
-      <nav aria-label="Navegação principal"><a href="#guias">Guias</a><a href="#privacidade">Privacidade</a></nav>
+      <nav aria-label="Navegação principal"><a href="#atalhos">Atalhos</a><a href="#guias">Guias</a><a href="#privacidade">Privacidade</a></nav>
     </div>
   </header>
 
@@ -24,10 +24,25 @@
           <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> SUA COMPANHEIRA NO WHATSAPP</p>
           <h1>Oi, eu sou a <span>Ruka.</span></h1>
           <p class="lede">Converso, ajudo com mídias e resolvo pequenas tarefas. Escolha um guia e veja como pedir.</p>
-          <a class="button primary" href="#guias">Escolher um guia <span aria-hidden="true">↓</span></a>
+          <div class="hero-actions"><a class="button primary" href="#guias">Escolher um guia <span aria-hidden="true">↓</span></a><a class="button secondary" href="#atalhos">Atalhos de um toque <span aria-hidden="true">↘</span></a></div>
           <p class="hint">Pra ver as opções direto no WhatsApp, mande <code>/menu</code>.</p>
         </div>
       </div>
+    </section>
+
+    <section class="toolbox container" id="atalhos" aria-labelledby="toolbox-title">
+      <div class="section-head">
+        <div><p class="eyebrow">ATALHOS DE BOLSO</p><h2 id="toolbox-title">Copie, cole, pronto.</h2></div>
+        <p>Toque num comando pra copiar. Depois cole na conversa com a Ruka.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card"><span class="tool-label">COMEÇAR</span><h3>Ver as funções</h3><p>Abra o menu completo da Ruka.</p><div class="copy-row"><code>/menu</code><button class="copy-button" type="button" data-copy="/menu" aria-label="Copiar /menu">Copiar</button></div></article>
+        <article class="tool-card"><span class="tool-label">MÍDIA</span><h3>Fazer figurinha</h3><p>Responda a uma foto, GIF ou vídeo.</p><div class="copy-row"><code>/fig</code><button class="copy-button" type="button" data-copy="/fig" aria-label="Copiar /fig">Copiar</button></div></article>
+        <article class="tool-card"><span class="tool-label">CONTEXTO</span><h3>Trocar de assunto</h3><p>Limpa o contexto recente desta conversa.</p><div class="copy-row"><code>/esquecer</code><button class="copy-button" type="button" data-copy="/esquecer" aria-label="Copiar /esquecer">Copiar</button></div></article>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite">Copiar só coloca o texto na área de transferência; nada é enviado pelo site.</p>
+      <div class="prompt-card"><div><p class="eyebrow">PEDIDO PRONTO</p><p class="prompt-text">“Ruka, explica isso em passos simples e me dá um exemplo.”</p></div><button class="copy-button prompt-copy" type="button" data-copy="Ruka, explica isso em passos simples e me dá um exemplo.">Copiar pedido</button></div>
+      <details class="help-note"><summary>A Ruka não respondeu?</summary><p>Se estiver num grupo, chame a Ruka pelo nome. No privado, tente uma mensagem curta e aguarde. Se continuar sem resposta, ela pode estar desconectada; quem administra o serviço precisa verificar a hospedagem.</p></details>
     </section>
 
     <section class="guides container" id="guias" aria-labelledby="guides-title">
@@ -65,5 +80,21 @@
   </main>
 
   <footer class="footer"><div class="container footer-inner"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>ruka<span class="brand-dot">.</span></span></a><span>Um guia curto pra usar a Ruka no WhatsApp.</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+  <script>
+    const copyStatus = document.querySelector('#copy-status');
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          copyStatus.textContent = `Copiado: ${value}`;
+          button.textContent = 'Copiado ✓';
+          window.setTimeout(() => { button.textContent = button.classList.contains('prompt-copy') ? 'Copiar pedido' : 'Copiar'; }, 1500);
+        } catch {
+          copyStatus.textContent = `Não consegui copiar. Selecione e copie: ${value}`;
+        }
+      });
+    });
+  </script>
 </body>
 </html>

@@ -7,7 +7,7 @@ Site separado de apresentação e guias rápidos para a assistente Ruka no Whats
 - `index.html`: página inicial e quatro guias expansíveis feitos com `<details>`.
 - `site.css`: estilo responsivo, sem dependências externas.
 
-O conteúdo descreve recursos presentes no catálogo e na documentação do bot. O site não usa JavaScript, formulário nem telemetria.
+O conteúdo descreve recursos presentes no catálogo e na documentação do bot. O site usa JavaScript local apenas para copiar comandos; não tem formulário nem telemetria.
 
 ## Publicação
 
