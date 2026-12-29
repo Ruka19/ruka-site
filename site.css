@@ -66,6 +66,8 @@ h1 span { display: block; background: linear-gradient(105deg, #fff9f1 5%, #ffd08
 .hero-actions .button { margin-top: 0; }
 .button.secondary { border-color: #514858; background: #1c1a22; color: var(--text); }
 .button.secondary:hover { background: #26222c; }
+.button.whatsapp { border-color: #4f9b75; background: linear-gradient(110deg, #b0f0c8, #7edba7); color: #10261a; }
+.button.whatsapp:hover { filter: brightness(1.05); }
 .button:hover { filter: brightness(1.06); }
 .hint { margin: 12px 0 0; color: #a29cad; font-size: .81rem; }
 code { padding: .1em .35em; border: 1px solid #4b4353; border-radius: 5px; background: #17151e; color: #fff0d2; font: .88em ui-monospace, Consolas, monospace; }

@@ -7,7 +7,7 @@ Site separado de apresentação e guias rápidos para a assistente Ruka no Whats
 - `index.html`: página inicial e quatro guias expansíveis feitos com `<details>`.
 - `site.css`: estilo responsivo, sem dependências externas.
 
-O conteúdo descreve recursos presentes no catálogo e na documentação do bot. O JavaScript local copia textos, monta pedidos e filtra os guias no próprio navegador; não há formulário nem telemetria.
+O conteúdo descreve recursos presentes no catálogo e na documentação do bot. O JavaScript local copia textos, monta pedidos e filtra os guias no próprio navegador; o botão do WhatsApp abre uma conversa com mensagem pré-preenchida. Não há formulário nem telemetria.
 
 ## Publicação
 
